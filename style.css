@@ -90,7 +90,27 @@ h1 em {display:block;font-weight:500;color:#914356}
 .frame img.out {animation:fade .85s ease both}
 .sparkle {position:absolute;top:23%;inset-inline-end:-26px;width:48px;aspect-ratio:1;background:var(--gold);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);animation:shine 4s infinite ease-in-out}
 .sparkle.small {top:31%;inset-inline-end:-44px;width:22px;animation-delay:-2s}
-.intro {animation:rise .85s ease both}
+.intro .eyebrow,.intro .primary,.controls {animation:rise .85s .35s ease both}
+.intro .primary {animation-delay:.65s}
+.controls {animation-delay:.8s}
+.line {display:block;overflow:clip;overflow-clip-margin:8px}
+.line > * {display:block;animation:unfold 1.15s cubic-bezier(.18,.8,.18,1) both}
+.line em {animation-delay:.15s}
+.portrait {animation:portrait-in 1.35s cubic-bezier(.2,.7,.2,1) both}
+.portrait::before {animation:trace 1.5s .25s ease-out both}
+.frame::after,.card .photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg, transparent 30%, #fff6d83d 49%, transparent 65%);
+  transform:translateX(-100%);
+  pointer-events:none;
+}
+.frame::after {animation:glimmer 1.65s .65s ease-out both}
+@keyframes glimmer {to{transform:translateX(100%)}}
+@keyframes unfold {from{transform:translateY(108%);opacity:0}}
+@keyframes portrait-in {from{opacity:0;transform:translateY(36px) scale(.94)}}
+@keyframes trace {from{clip-path:inset(0 0 100%)} to{clip-path:inset(0)}}
 @keyframes shine {50%{transform:scale(.65) rotate(18deg);opacity:.55}}
 @keyframes appear {from{opacity:0;transform:scale(1.07)}}
 @keyframes fade {to{opacity:0;transform:scale(1.04)}}
@@ -100,12 +120,45 @@ h1 em {display:block;font-weight:500;color:#914356}
 .ornament .flower {width:26px}
 h2 {font:500 clamp(42px,4.2vw,74px)/1.1 var(--display);margin:16px 0 40px;color:var(--wine);letter-spacing:-.035em}
 :lang(ar) h2 {letter-spacing:0}
-#grid {display:grid;grid-template-columns:repeat(3,1fr);gap:44px 2.5%;max-width:1450px;margin:auto}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:44px 2.5%;max-width:1450px;margin:auto}
+#more {grid-template-columns:repeat(4,1fr)}
 .card {position:relative}
 .card .view {display:block;width:100%;font:500 clamp(24px,2.1vw,36px) var(--display)}
-.photo {display:block;overflow:hidden;border-radius:4px;margin-bottom:16px}
+.photo {display:block;position:relative;overflow:hidden;border-radius:4px;margin-bottom:16px}
 .photo img {display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
 .view:hover img {transform:scale(1.055)}
+.card .view:hover .photo::after {animation:glimmer 1.1s ease-out}
+.card .view > span:last-child {display:inline-block;position:relative}
+.card .view > span:last-child::after {
+  content:"";
+  position:absolute;
+  inset:100% 0 auto;
+  height:1px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transition:transform .45s ease;
+}
+.card .view:hover span:last-child::after {transform:scaleX(1)}
+.heart[aria-pressed=true] .icon {animation:beat .5s ease}
+@keyframes beat {40%{transform:scale(1.3)}}
+.embroidery {margin:clamp(60px,7vw,120px) -7vw}
+.scene {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  height:clamp(355px,48vw,75svh);
+  background:#49111d;
+  color:var(--paper);
+}
+.scene img,.scene::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.scene::after {content:"";background:radial-gradient(ellipse,#22041a66,transparent 70%)}
+.caption {font:italic clamp(55px,7.8vw,140px)/1.15 var(--display);letter-spacing:-.03em;text-shadow:0 2px 24px #240817}
+:lang(ar) .caption {font-style:normal;letter-spacing:0}
+.caption .ornament {margin-bottom:18px}
+.caption .flower {color:#f8d59b;width:38px}
+.caption .ornament::before,.caption .ornament::after {background:#f8d59b;width:75px}
 .heart,.close {position:absolute;top:14px;inset-inline-end:14px;border-radius:50%;background:var(--paper);color:var(--wine);z-index:1}
 [aria-pressed=true] .icon {fill:var(--wine)}
 footer {background:var(--wine);color:white;min-height:145px}
@@ -138,6 +191,8 @@ body:has(dialog[open]) {overflow:hidden}
   h1 {font-size:9vw}
   .controls {margin-top:42px}
   #collection {padding-inline:5%}
+  .embroidery {margin-inline:-5vw}
+  #more {grid-template-columns:repeat(2,1fr)}
   .info {padding:48px 6%}
 }
 @media(max-width:720px){
@@ -160,7 +215,10 @@ body:has(dialog[open]) {overflow:hidden}
   .controls {position:absolute;bottom:11px;left:50%;transform:translateX(-50%);margin:0;gap:9px}
   .controls button {width:40px;height:40px}
   .track {width:58px}
-  #grid {grid-template-columns:repeat(2,1fr);gap:26px 12px}
+  .grid {grid-template-columns:repeat(2,1fr);gap:26px 12px}
+  #grid .card:first-child {grid-column:1/-1}
+  .scene img {object-position:42% center}
+  .scene::after {background:#22041a40}
   #collection {padding-block:40px 55px}
   h2 {margin:12px 0 26px}
   .card .view {font-size:22px}
@@ -175,6 +233,89 @@ body:has(dialog[open]) {overflow:hidden}
   .info .primary {margin:16px auto}
   .save {margin:auto}
   #saved {padding:25px 18px}
+}
+@keyframes reveal-piece {
+  from {clip-path:inset(100% 0 0 round 50% 50% 0 0);transform:translateY(24px)}
+  to {clip-path:inset(0 round 4px);transform:none}
+}
+@keyframes develop {from{scale:1.24} to{scale:1}}
+@keyframes reveal-title {from{opacity:0;transform:translateY(30px)}}
+@keyframes open-scene {
+  from{clip-path:inset(12% 20% round 120px)}
+  to{clip-path:inset(0)}
+}
+@keyframes silk {
+  from{transform:scale(1.28) translateX(-5%)}
+  to{transform:scale(1.06) translateX(2%)}
+}
+@keyframes caption-in {
+  from{opacity:0;transform:translateY(48px) scale(.88)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .card {--offset:0%}
+  .card:nth-child(2) {--offset:5%}
+  .card:nth-child(3) {--offset:10%}
+  .card:nth-child(4) {--offset:15%}
+  @media(max-width:950px) {
+    #more .card:nth-child(odd) {--offset:0%}
+    #more .card:nth-child(even) {--offset:5%}
+  }
+  @media(max-width:720px) {
+    #grid .card:nth-child(2) {--offset:0%}
+    #grid .card:nth-child(3) {--offset:5%}
+  }
+  @supports (animation-timeline:view()) {
+    #collection > h2 {
+      animation:reveal-title linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+    .card {view-timeline-name:--piece}
+    .card .photo,.card .photo img,.card .heart,.card .view > span:last-child {
+      animation:reveal-piece linear both;
+      animation-timeline:--piece;
+      animation-range:entry var(--offset) cover calc(39% + var(--offset));
+    }
+    .card .photo img {animation-name:develop;animation-range:entry 0% cover 55%}
+    .card .heart,.card .view > span:last-child {
+      animation-name:reveal-title;
+      animation-range:cover calc(31% + var(--offset)) cover calc(40% + var(--offset));
+    }
+    .card:focus-within .photo,.card:focus-within .heart,.card:focus-within .view > span:last-child {animation:none}
+    .embroidery {
+      view-timeline-name:--silk;
+      height:calc(clamp(355px,48vw,75svh) + 22svh);
+    }
+    .scene {
+      position:sticky;
+      top:min(12svh, 8vw);
+      animation:open-scene linear both;
+      animation-timeline:--silk;
+      animation-range:entry 0% entry 68%;
+    }
+    .scene img {
+      animation:silk linear both;
+      animation-timeline:--silk;
+    }
+    .caption {
+      animation:caption-in linear both;
+      animation-timeline:--silk;
+      animation-range:entry 20% entry 72%;
+    }
+    .caption .flower {
+      animation:turn linear both;
+      animation-timeline:--silk;
+    }
+    @keyframes turn {to{transform:rotate(180deg)}}
+  }
+  @supports not (animation-timeline:view()) {
+    .card.visible .photo {animation:reveal-piece .9s ease-out}
+    .card.visible .photo img {animation:develop 1.6s ease-out}
+    .embroidery.visible .scene {animation:open-scene 1.1s ease-out}
+    .embroidery.visible .caption {animation:caption-in 1s .25s ease-out both}
+    #collection > h2.visible {animation:reveal-title .8s ease-out}
+  }
 }
 @media(prefers-reduced-motion:reduce){
   :root {scroll-behavior:auto}

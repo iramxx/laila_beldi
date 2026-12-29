@@ -29,7 +29,10 @@
     <section class="hero" aria-labelledby="headline">
       <div class="intro">
         <p class="eyebrow" data-text="category">Djellabas &amp; Caftans</p>
-        <h1 id="headline"><span data-text="title">L’élégance</span><em data-text="subtitle">marocaine</em></h1>
+        <h1 id="headline">
+          <span class="line"><span data-text="title">L’élégance</span></span>
+          <span class="line"><em data-text="subtitle">marocaine</em></span>
+        </h1>
         <a class="primary" href="#collection"><span data-text="explore">Découvrir la collection</span><i data-icon="arrow"></i></a>
         <div class="controls">
           <button data-step="-1" data-label="previous"><i data-icon="back"></i></button>
@@ -48,7 +51,17 @@
     <section id="collection">
       <div class="ornament" aria-hidden="true"><span class="flower"></span></div>
       <h2 data-text="ourCollection">Notre collection</h2>
-      <div id="grid"></div>
+      <div class="grid" id="grid"></div>
+      <div class="embroidery">
+        <div class="scene">
+          <img src="assets/broderie.webp" loading="lazy" alt="">
+          <div class="caption">
+            <div class="ornament" aria-hidden="true"><span class="flower"></span></div>
+            <p data-text="detail">L’art du détail</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="more"></div>
     </section>
   </main>
   <footer id="contact">

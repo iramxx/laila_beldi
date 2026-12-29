@@ -14,7 +14,7 @@ const translations = {
     home:'Accueil', collection:'Collection', contact:'Contact', favorites:'Mes favoris',
     category:'Djellabas & Caftans', title:'L’élégance', subtitle:'marocaine',
     explore:'Découvrir la collection', previous:'Photo précédente', next:'Photo suivante',
-    ourCollection:'Notre collection', write:'Nous contacter sur WhatsApp', close:'Fermer',
+    ourCollection:'Notre collection', detail:'L’art du détail', write:'Nous contacter sur WhatsApp', close:'Fermer',
     inquiry:'Demandez le prix et les tailles disponibles sur WhatsApp.',
     order:'Commander sur WhatsApp', add:'Ajouter aux favoris', remove:'Retirer des favoris',
     empty:'Touchez le cœur sur une pièce pour la retrouver ici.',
@@ -24,7 +24,7 @@ const translations = {
     home:'الرئيسية', collection:'المجموعة', contact:'تواصلي معنا', favorites:'المفضلة',
     category:'جلابات وقفاطين', title:'أناقة', subtitle:'مغربية',
     explore:'اكتشفي المجموعة', previous:'الصورة السابقة', next:'الصورة التالية',
-    ourCollection:'مجموعتنا', write:'تواصلي معنا عبر واتساب', close:'إغلاق',
+    ourCollection:'مجموعتنا', detail:'فنّ التفاصيل', write:'تواصلي معنا عبر واتساب', close:'إغلاق',
     inquiry:'استفسري عن السعر والمقاسات المتوفرة عبر واتساب.',
     order:'اطلبي عبر واتساب', add:'أضيفي إلى المفضلة', remove:'إزالة من المفضلة',
     empty:'اضغطي على القلب بجانب القطعة لحفظها هنا.',
@@ -170,7 +170,9 @@ function renderLanguage() {
   });
   find('.frame').lastElementChild.alt = slides[slide][lang];
   find('.contact').href = 'https://wa.me/' + phone;
-  find('#grid').replaceChildren(...products.map(item => card(item)));
+  find('#grid').replaceChildren(...products.slice(0, 3).map(item => card(item)));
+  find('#more').replaceChildren(...products.slice(3).map(item => card(item)));
+  observeCollection();
   renderFavorites();
 }
 language.onclick = () => {
@@ -178,4 +180,20 @@ language.onclick = () => {
   remember('language', lang);
   renderLanguage();
 };
+// Older browsers use a one-time reveal instead of scroll-linked animations.
+const reveal = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      reveal.unobserve(entry.target);
+    }
+  }
+});
+
+function observeCollection() {
+  if (CSS.supports('animation-timeline: view()')) return;
+  reveal.disconnect();
+  document.querySelectorAll('.card, .embroidery, #collection > h2').forEach(el => reveal.observe(el));
+}
+
 renderLanguage();
