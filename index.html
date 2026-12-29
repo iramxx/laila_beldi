@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#faf6ef">
-  <meta name="description" content="Découvrez les djellabas et caftans de Laila Beldi et renseignez-vous sur les tailles et les prix sur WhatsApp.">
-  <title>Laila Beldi | Djellabas &amp; Caftans</title>
+  <meta name="theme-color" content="#2a0b14">
+  <meta name="description" content="Découvrez les djellabas, caftans et gandouras de Laila Beldi à Agadir. Renseignez-vous sur les prix et les tailles sur WhatsApp.">
+  <title>Laila Beldi | Agadir</title>
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="shop.js" defer></script>
@@ -27,53 +27,59 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="headline">
+      <div class="campaign">
+        <img src="assets/campagne.webp" fetchpriority="high" alt="">
+      </div>
       <div class="intro">
-        <p class="eyebrow" data-text="category">Djellabas &amp; Caftans</p>
+        <p class="eyebrow" data-text="city">Agadir, Maroc</p>
         <h1 id="headline">
           <span class="line"><span data-text="title">L’élégance</span></span>
           <span class="line"><em data-text="subtitle">marocaine</em></span>
         </h1>
         <a class="primary" href="#collection"><span data-text="explore">Découvrir la collection</span><i data-icon="arrow"></i></a>
-        <div class="controls">
-          <button data-step="-1" data-label="previous"><i data-icon="back"></i></button>
-          <button data-step="1" data-label="next"><i data-icon="arrow"></i></button>
-          <span id="number">01</span><span class="track"></span>03
-        </div>
       </div>
-      <div class="portrait">
-        <div class="frame">
-          <img src="assets/sauge.webp" fetchpriority="high" alt="Djellaba vert sauge">
-        </div>
-        <span class="sparkle" aria-hidden="true"></span>
-        <span class="sparkle small" aria-hidden="true"></span>
-      </div>
+      <button class="look" data-product="azur">
+        <i data-icon="plus"></i><span data-text="look">Voir le modèle</span>
+      </button>
     </section>
-    <section id="collection">
+    <section id="collection" aria-labelledby="collectionTitle">
       <div class="ornament" aria-hidden="true"><span class="flower"></span></div>
-      <h2 data-text="ourCollection">Notre collection</h2>
+      <h2 id="collectionTitle" data-text="ourCollection">Notre collection</h2>
+      <div class="filters" role="group" data-label="collection">
+        <button data-category="all" data-text="all" aria-pressed="true">Voir tout</button>
+        <button data-category="djellaba" data-text="djellaba">Djellabas</button>
+        <button data-category="caftan" data-text="caftan">Caftans</button>
+        <button data-category="gandoura" data-text="gandoura">Gandouras</button>
+      </div>
       <div class="grid" id="grid"></div>
-      <div class="embroidery">
-        <div class="scene">
-          <img src="assets/broderie.webp" loading="lazy" alt="">
-          <div class="caption">
-            <div class="ornament" aria-hidden="true"><span class="flower"></span></div>
-            <p data-text="detail">L’art du détail</p>
-          </div>
-        </div>
+      <div class="editorial">
+        <button class="feature" data-product="jasmin">
+          <img src="assets/WhatsApp Image 2026-12-29 at 15.49.37.jpeg" loading="lazy" alt="">
+          <span><em data-text="embroidery">L’art du détail</em><i data-icon="arrow"></i></span>
+        </button>
+        <button class="feature" data-product="petrole">
+          <img src="assets/petrole.webp" loading="lazy" alt="">
+          <span><em data-text="caftanFeature">Le caftan</em><i data-icon="arrow"></i></span>
+        </button>
       </div>
       <div class="grid" id="more"></div>
     </section>
   </main>
   <footer id="contact">
     <a class="brand" href="#accueil"><span class="flower" aria-hidden="true"></span>Laila Beldi</a>
+    <p data-text="city">Agadir, Maroc</p>
     <a class="contact" target="_blank" rel="noopener"><i data-icon="whatsapp"></i><span data-text="write">Nous contacter sur WhatsApp</span></a>
   </footer>
   <dialog id="detail" aria-labelledby="productName">
     <button class="close" data-label="close"><i data-icon="close"></i></button>
-    <img id="productImage" alt="">
+    <button id="zoom" data-label="zoom">
+      <img id="productImage" alt="">
+      <i data-icon="zoom"></i>
+    </button>
     <div class="info">
-      <p class="eyebrow">Laila Beldi</p>
+      <p class="eyebrow" id="productCategory"></p>
       <h2 id="productName"></h2>
+      <div id="colors" role="group" data-label="colors" hidden></div>
       <p data-text="inquiry">Demandez le prix et les tailles disponibles sur WhatsApp.</p>
       <a class="primary" id="order" target="_blank" rel="noopener"><i data-icon="whatsapp"></i><span data-text="order">Commander sur WhatsApp</span></a>
       <button class="save"><i data-icon="heart"></i><span></span></button>
@@ -83,6 +89,10 @@
     <button class="close" data-label="close"><i data-icon="close"></i></button>
     <h2 id="savedTitle" data-text="favorites">Mes favoris</h2>
     <div id="list"></div>
+  </dialog>
+  <dialog id="enlarged" data-label="zoom">
+    <button class="close" data-label="close"><i data-icon="close"></i></button>
+    <img alt="">
   </dialog>
 </body>
 </html>

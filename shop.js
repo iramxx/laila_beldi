@@ -1,20 +1,40 @@
 const phone = '212604045536';
 const products = [
-  {id:'sauge', fr:'Djellaba Sauge', ar:'جلابة خضراء'},
-  {id:'ivoire', fr:'Djellaba Ivoire', ar:'جلابة عاجية'},
-  {id:'prune', fr:'Djellaba Prune', ar:'جلابة أرجوانية'},
-  {id:'petrole', fr:'Caftan Bleu Pétrole', ar:'قفطان أزرق بترولي'},
-  {id:'grenat', fr:'Djellaba Grenat', ar:'جلابة عنابية'},
-  {id:'saphir', fr:'Djellaba Saphir', ar:'جلابة زرقاء'},
-  {id:'leopard', fr:'Djellaba Léopard', ar:'جلابة بنقشة الفهد'}
+  {id:'azur', category:'djellaba', photo:'(5)', fr:'Djellaba Azur', ar:'جلابة زرقاء مطرزة'},
+  {id:'ivoire', category:'djellaba', fr:'Djellaba Ivoire', ar:'جلابة عاجية'},
+  {id:'rubis', category:'caftan', photo:'(6)', fr:'Caftan Rubis', ar:'قفطان ياقوتي'},
+  {id:'sauge', category:'djellaba', fr:'Djellaba Sauge', ar:'جلابة خضراء'},
+  {id:'corail', category:'gandoura', photo:'(1)', fr:'Gandoura Corail', ar:'كندورة مرجانية'},
+  {id:'nacre', category:'djellaba', photo:'(2)', fr:'Djellaba Nacre', ar:'جلابة لؤلؤية',
+    colors:[
+      {photo:'(2)', fr:'Rose poudré', ar:'وردي فاتح', shade:'#d9b5b1'},
+      {photo:'(3)', fr:'Champagne', ar:'بيج ذهبي', shade:'#d7c5a8'}
+    ]},
+  {id:'jasmin', category:'djellaba', photo:'37', fr:'Djellaba Jasmin', ar:'جلابة الياسمين'},
+  {id:'petrole', category:'caftan', fr:'Caftan Bleu Pétrole', ar:'قفطان أزرق بترولي'},
+  {id:'prune', category:'djellaba', fr:'Djellaba Prune', ar:'جلابة أرجوانية'},
+  {id:'fuchsia', category:'gandoura', photo:'(7)', fr:'Gandoura Fuchsia', ar:'كندورة فوشيا'},
+  {id:'marine', category:'djellaba', photo:'(4)', fr:'Djellaba Marine', ar:'جلابة كحلية'},
+  {id:'taupe', category:'caftan', photo:'36', fr:'Caftan Taupe', ar:'قفطان بني رمادي'},
+  {id:'grenat', category:'djellaba', fr:'Djellaba Grenat', ar:'جلابة عنابية'},
+  {id:'saphir', category:'djellaba', fr:'Djellaba Saphir', ar:'جلابة زرقاء'},
+  {id:'leopard', category:'djellaba', fr:'Djellaba Léopard', ar:'جلابة بنقشة الفهد'}
 ];
-const slides = [products[0], products[1], products[3]];
+
+function photoUrl(item) {
+  if (!item.photo) return 'assets/' + item.id + '.webp';
+  const suffix = item.photo.startsWith('(') ? '36 ' + item.photo : item.photo;
+  return 'assets/WhatsApp Image 2026-12-29 at 15.49.' + suffix + '.jpeg';
+}
+
 const translations = {
   fr: {
     home:'Accueil', collection:'Collection', contact:'Contact', favorites:'Mes favoris',
-    category:'Djellabas & Caftans', title:'L’élégance', subtitle:'marocaine',
-    explore:'Découvrir la collection', previous:'Photo précédente', next:'Photo suivante',
-    ourCollection:'Notre collection', detail:'L’art du détail', write:'Nous contacter sur WhatsApp', close:'Fermer',
+    city:'Agadir, Maroc', title:'L’élégance', subtitle:'marocaine',
+    explore:'Découvrir la collection', look:'Voir le modèle', zoom:'Agrandir la photo',
+    all:'Voir tout', djellaba:'Djellabas', caftan:'Caftans', gandoura:'Gandouras', colors:'Couleurs',
+    ourCollection:'Notre collection', embroidery:'L’art du détail', caftanFeature:'Le caftan',
+    write:'Nous contacter sur WhatsApp', close:'Fermer',
     inquiry:'Demandez le prix et les tailles disponibles sur WhatsApp.',
     order:'Commander sur WhatsApp', add:'Ajouter aux favoris', remove:'Retirer des favoris',
     empty:'Touchez le cœur sur une pièce pour la retrouver ici.',
@@ -22,9 +42,11 @@ const translations = {
   },
   ar: {
     home:'الرئيسية', collection:'المجموعة', contact:'تواصلي معنا', favorites:'المفضلة',
-    category:'جلابات وقفاطين', title:'أناقة', subtitle:'مغربية',
-    explore:'اكتشفي المجموعة', previous:'الصورة السابقة', next:'الصورة التالية',
-    ourCollection:'مجموعتنا', detail:'فنّ التفاصيل', write:'تواصلي معنا عبر واتساب', close:'إغلاق',
+    city:'أكادير، المغرب', title:'أناقة', subtitle:'مغربية',
+    explore:'اكتشفي المجموعة', look:'شاهدي الموديل', zoom:'تكبير الصورة',
+    all:'عرض الكل', djellaba:'جلابات', caftan:'قفاطين', gandoura:'كندورات', colors:'الألوان',
+    ourCollection:'مجموعتنا', embroidery:'فنّ التفاصيل', caftanFeature:'القفطان',
+    write:'تواصلي معنا عبر واتساب', close:'إغلاق',
     inquiry:'استفسري عن السعر والمقاسات المتوفرة عبر واتساب.',
     order:'اطلبي عبر واتساب', add:'أضيفي إلى المفضلة', remove:'إزالة من المفضلة',
     empty:'اضغطي على القلب بجانب القطعة لحفظها هنا.',
@@ -33,8 +55,9 @@ const translations = {
 };
 const icons = {
   heart:'M20.7 5.3a5.5 5.5 0 0 0-7.8 0L12 6.2l-.9-.9a5.5 5.5 0 0 0-7.8 7.8L12 21l8.7-7.9a5.5 5.5 0 0 0 0-7.8Z',
+  plus:'M12 4v16M4 12h16',
+  zoom:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
   arrow:'M3 12h18m-7-7 7 7-7 7',
-  back:'M21 12H3m7-7-7 7 7 7',
   close:'M5 5l14 14M19 5 5 19',
   whatsapp:'M3 21l1.4-5A9.5 9.5 0 1 1 8 19.6L3 21ZM8 7c-2 2 1 6 3 7.5s5 2.5 6 0l-3-1.6-1.3 1a9 9 0 0 1-3-3.2l1-1.2L9.5 7Z'
 };
@@ -43,7 +66,7 @@ const detail = find('#detail');
 const saved = find('#saved');
 const language = find('#language');
 let lang = 'fr';
-let slide = 0;
+let category = 'all';
 let favorites = new Set();
 try {
   if (localStorage.getItem('language') === 'ar') lang = 'ar';
@@ -62,7 +85,7 @@ function remember(key, value) {
 }
 
 function icon(name) {
-  const direction = name === 'arrow' || name === 'back' ? 'direction' : '';
+  const direction = name === 'arrow' ? 'direction' : '';
   return `<svg class="icon ${direction}" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 }
 document.querySelectorAll('[data-icon]').forEach(el => {
@@ -76,43 +99,62 @@ document.querySelectorAll('.flower').forEach(el => {
   }
 });
 
-function showSlide(step) {
-  slide = (slide + step + slides.length) % slides.length;
-  const frame = find('.frame');
-  const previous = frame.lastElementChild;
-  const item = slides[slide];
-  const image = new Image();
-  image.src = 'assets/' + item.id + '.webp';
-  image.alt = item[lang];
-  frame.append(image);
-  previous.classList.add('out');
-  setTimeout(() => previous.remove(), 900);
-  find('#number').textContent = String(slide + 1).padStart(2, '0');
-  find('.track').style.setProperty('--progress', slide * 100 + '%');
+function openProduct(item) {
+  if (saved.open) saved.close();
+  const colors = find('#colors');
+  const image = find('#productImage');
+  find('#productCategory').textContent = translations[lang][item.category];
+  find('#productName').textContent = item[lang];
+  find('.save').dataset.save = item.id;
+  colors.replaceChildren();
+  colors.hidden = !item.colors;
+
+  function selectColor(color) {
+    const name = color ? item[lang] + ' – ' + color[lang] : item[lang];
+    image.src = photoUrl(color || item);
+    image.alt = name;
+    find('#order').href = 'https://wa.me/' + phone + '?text=' +
+      encodeURIComponent(translations[lang].message(name));
+    for (const button of colors.children) {
+      button.setAttribute('aria-pressed', button.textContent === color[lang]);
+    }
+  }
+
+  for (const color of item.colors || []) {
+    const button = document.createElement('button');
+    button.textContent = color[lang];
+    button.style.setProperty('--shade', color.shade);
+    button.onclick = () => selectColor(color);
+    colors.append(button);
+  }
+  selectColor(item.colors?.[0]);
+  updateHearts();
+  detail.showModal();
+  detail.scrollTop = 0;
 }
-document.querySelectorAll('[data-step]').forEach(button => {
-  button.onclick = () => showSlide(Number(button.dataset.step));
+
+document.querySelectorAll('[data-product]').forEach(button => {
+  button.onclick = () => openProduct(products.find(item => item.id === button.dataset.product));
 });
+const enlarged = find('#enlarged');
+find('#zoom').onclick = () => {
+  const image = find('#productImage');
+  const preview = enlarged.querySelector('img');
+  preview.src = image.src;
+  preview.alt = image.alt;
+  enlarged.showModal();
+};
 
 function card(item, inList = false) {
   const article = document.createElement('article');
   article.className = inList ? '' : 'card';
   article.innerHTML = `
     <button class="view">
-      <span class="photo"><img src="assets/${item.id}.webp" loading="lazy" alt=""></span>
+      <span class="photo"><img src="${photoUrl(item)}" loading="lazy" alt=""></span>
       <span>${item[lang]}</span>
     </button>
     <button class="heart" data-save="${item.id}">${icon('heart')}</button>`;
-  article.querySelector('.view').onclick = () => {
-    if (saved.open) saved.close();
-    find('#productImage').src = 'assets/' + item.id + '.webp';
-    find('#productName').textContent = item[lang];
-    find('#order').href = 'https://wa.me/' + phone + '?text=' +
-      encodeURIComponent(translations[lang].message(item[lang]));
-    find('.save').dataset.save = item.id;
-    updateHearts();
-    detail.showModal();
-  };
+  article.querySelector('.view').onclick = () => openProduct(item);
   return article;
 }
 
@@ -145,7 +187,7 @@ document.addEventListener('click', event => {
   renderFavorites();
 });
 find('#favorites').onclick = () => saved.showModal();
-for (const dialog of [detail, saved]) {
+for (const dialog of [detail, saved, enlarged]) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = event => {
     if (event.target !== dialog) return;
@@ -159,7 +201,7 @@ function renderLanguage() {
   const text = translations[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = 'Laila Beldi | ' + text.category;
+  document.title = 'Laila Beldi | ' + text.city;
   language.lang = lang === 'ar' ? 'fr' : 'ar';
   language.textContent = lang === 'ar' ? 'Français' : 'العربية';
   document.querySelectorAll('[data-text]').forEach(el => {
@@ -168,11 +210,8 @@ function renderLanguage() {
   document.querySelectorAll('[data-label]').forEach(el => {
     el.setAttribute('aria-label', text[el.dataset.label]);
   });
-  find('.frame').lastElementChild.alt = slides[slide][lang];
   find('.contact').href = 'https://wa.me/' + phone;
-  find('#grid').replaceChildren(...products.slice(0, 3).map(item => card(item)));
-  find('#more').replaceChildren(...products.slice(3).map(item => card(item)));
-  observeCollection();
+  renderCollection();
   renderFavorites();
 }
 language.onclick = () => {
@@ -180,20 +219,38 @@ language.onclick = () => {
   remember('language', lang);
   renderLanguage();
 };
-// Older browsers use a one-time reveal instead of scroll-linked animations.
+const filters = document.querySelectorAll('[data-category]');
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      reveal.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('visible');
+    reveal.unobserve(entry.target);
   }
-});
+}, {rootMargin:'0px 0px -5% 0px'});
 
-function observeCollection() {
-  if (CSS.supports('animation-timeline: view()')) return;
+function renderCollection() {
+  const all = category === 'all';
+  const items = all ? products : products.filter(item => item.category === category);
+  for (const button of filters) {
+    button.setAttribute('aria-pressed', button.dataset.category === category);
+  }
+  find('.editorial').hidden = !all;
+  find('#grid').replaceChildren(...items.slice(0, all ? 6 : items.length).map(item => card(item)));
+  find('#more').replaceChildren(...(all ? items.slice(6) : []).map(item => card(item)));
   reveal.disconnect();
-  document.querySelectorAll('.card, .embroidery, #collection > h2').forEach(el => reveal.observe(el));
+  document.querySelectorAll('.card, .feature').forEach(el => reveal.observe(el));
+  updateHearts();
+}
+
+for (const button of filters) {
+  button.onclick = () => {
+    if (category === button.dataset.category) return;
+    category = button.dataset.category;
+    renderCollection();
+    if (find('.filters').getBoundingClientRect().top <= 1) {
+      find('#grid').scrollIntoView({block:'start'});
+    }
+  };
 }
 
 renderLanguage();
